@@ -95,6 +95,8 @@ public class SwerveSubsystem extends SubsystemBase
   private BooleanTopic topicAutoTracking = null;
 
   private double previous_vyMetersPerSecond = 0.0;
+  private double previous_y_location = 0.0;
+  private double previous_x_location = 0.0;
 
   /**
    * Initialize {@link SwerveDrive} with the directory provided.
@@ -558,14 +560,24 @@ SmartDashboard.putNumber(
 
         double angleMovementAugmentation = 0.0;
 
+        double asdf = Math.abs(previous_y_location - getPose().getY());
+
+        System.out.println(asdf);
+
+        //System.out.println(Math.abs(previous_vyMetersPerSecond - velocity.get().vyMetersPerSecond));
+        //System.out.println(velocity.get().vyMetersPerSecond);
+
         // Are we moving in the y direction (this is side to side)?
-        if(Math.abs(previous_vyMetersPerSecond - velocity.get().vyMetersPerSecond) > 0.5) {
+        //if(Math.abs(previous_vyMetersPerSecond - velocity.get().vyMetersPerSecond) > 0.5) {
+        if(asdf > 0.05) {
+        //if(Math.abs(velocity.get().vyMetersPerSecond) > 1.0) {
           System.out.println("we are moving in the y direction");
 
           if(previous_vyMetersPerSecond - velocity.get().vyMetersPerSecond > 0) {
-            angleMovementAugmentation = 5.0;
-          } else {
+          //if(velocity.get().vyMetersPerSecond > 0) {
             angleMovementAugmentation = -5.0;
+          } else {
+            angleMovementAugmentation = 5.0;
           }
         } 
 
@@ -579,6 +591,8 @@ SmartDashboard.putNumber(
 
         // Record this for the next iteration
         previous_vyMetersPerSecond = velocity.get().vyMetersPerSecond;
+        previous_y_location = getPose().getY();
+        previous_x_location = getPose().getX();
 
         // Is the robot not pointing at the target within the preferred window?
         if (Math.abs(diff) > 10.0) {
@@ -590,7 +604,7 @@ SmartDashboard.putNumber(
             new ChassisSpeeds(
               velocity.get().vxMetersPerSecond,
               velocity.get().vyMetersPerSecond,
-              (diff > 0.0) ? 2.0 : -2.0)
+              (diff > 0.0) ? 4.0 : -4.0)
           );
 
           // Drive the robot with the new values
