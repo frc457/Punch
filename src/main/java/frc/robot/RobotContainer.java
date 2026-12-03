@@ -9,6 +9,9 @@ import com.pathplanner.lib.auto.AutoBuilder;
 import com.pathplanner.lib.auto.NamedCommands;
 
 import edu.wpi.first.cameraserver.CameraServer;
+import edu.wpi.first.math.geometry.Pose2d;
+import edu.wpi.first.math.geometry.Rotation2d;
+import edu.wpi.first.math.geometry.Translation2d;
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.Filesystem;
 import edu.wpi.first.wpilibj.RobotBase;
@@ -28,6 +31,7 @@ import frc.robot.commands.AutoCommands;
 import frc.robot.commands.AutoShoot;
 import frc.robot.commands.CommandTrain;
 import frc.robot.commands.FairyCommand;
+import frc.robot.commands.Flywheel;
 //import frc.robot.commands.PulseCommand;
 import frc.robot.commands.ShootCommand;
 import frc.robot.commands.ToggleAimCommand;
@@ -44,6 +48,7 @@ import frc.robot.subsystems.swervedrive.SwerveSubsystem;
 import java.io.File;
 
 import swervelib.SwerveInputStream;
+//import yams.mechanisms.velocity.FlyWheel;
 
 /**
  * This class is where the bulk of the robot should be declared. Since Command-based is a "declarative" paradigm, very
@@ -253,6 +258,14 @@ public class RobotContainer
     ///////////////////////////////////////////////////////////////////////////////
     
     //DRIVER CONFIG
+    driverController.povUp().whileTrue(new Flywheel(m_shooter, 
+                                                              drivebase,
+                                                              m_indexer, 
+                                                              m_Hopper,
+                                                              m_intake, 
+                                                              armOscillateCommand,
+                                                              leds));
+
     driverController.R2().whileTrue(new ShootCommand(() -> SHOOTER_SPEED.SHORTER_VELOCITY,  
                                                               m_shooter, 
                                                               m_indexer, 
@@ -315,7 +328,10 @@ public class RobotContainer
     driverController.L3().onTrue(new ToggleAimCommand(drivebase));
     //driverController.circle().onTrue(leds.setPatternCommand(Pattern.FIRE_LARGE));
     ///////////////////////////////////////////////////////////////////////////////////////////////////
-
+           driverController.circle().whileTrue(
+          drivebase.driveToPose(
+              new Pose2d(new Translation2d(8.27, 4.04), Rotation2d.fromDegrees(0)))
+                              );
 //     driverController.povUp().onTrue(
 //     Commands.runOnce(() -> drivebase.setVisionUpdates(false))
 // );
@@ -432,10 +448,7 @@ public class RobotContainer
     // // {
     // //   //driverController.cross().onTrue((Commands.runOnce(drivebase::zeroGyro)));
     // //   driverController.square().onTrue(Commands.runOnce(drivebase::addFakeVisionReading));
-    // //   driverController.circle().whileTrue(
-    // //       drivebase.driveToPose(
-    // //           new Pose2d(new Translation2d(4, 4), Rotation2d.fromDegrees(0)))
-    // //                           );
+
     // //   driverController.create().whileTrue(Commands.none());
     // //   driverController.options().whileTrue(Commands.none());
     // //   //driverController.L1().whileTrue(Commands.runOnce(drivebase::lock, drivebase).repeatedly());

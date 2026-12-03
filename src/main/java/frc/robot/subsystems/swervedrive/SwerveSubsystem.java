@@ -562,14 +562,14 @@ SmartDashboard.putNumber(
 
         double asdf = Math.abs(previous_y_location - getPose().getY());
 
-        System.out.println(asdf);
+        //System.out.println(asdf);
 
         //System.out.println(Math.abs(previous_vyMetersPerSecond - velocity.get().vyMetersPerSecond));
         //System.out.println(velocity.get().vyMetersPerSecond);
 
         // Are we moving in the y direction (this is side to side)?
         //if(Math.abs(previous_vyMetersPerSecond - velocity.get().vyMetersPerSecond) > 0.5) {
-        if(asdf > 0.05) {
+        if(asdf > 0.01) {
         //if(Math.abs(velocity.get().vyMetersPerSecond) > 1.0) {
           System.out.println("we are moving in the y direction");
 
@@ -595,7 +595,7 @@ SmartDashboard.putNumber(
         previous_x_location = getPose().getX();
 
         // Is the robot not pointing at the target within the preferred window?
-        if (Math.abs(diff) > 10.0) {
+        if (Math.abs(diff) > 2.0) {
           // It is not so point at the target
 
           // Move the robot in the requested way from the driver but rotate/point
@@ -604,7 +604,7 @@ SmartDashboard.putNumber(
             new ChassisSpeeds(
               velocity.get().vxMetersPerSecond,
               velocity.get().vyMetersPerSecond,
-              (diff > 0.0) ? 4.0 : -4.0)
+              (diff > 0.0) ? 0.7 : -0.7)
           );
 
           // Drive the robot with the new values
@@ -967,4 +967,15 @@ SmartDashboard.putNumber(
 
     return targetAngle;
   }
-}
+  public Translation2d getGoalLocation() {
+    if (DriverStation.getAlliance().isPresent()&& DriverStation.getAlliance().get() == Alliance.Blue){
+      return targets[0];
+    }else{
+      return targets[1];
+    }
+    }
+    public double getDistanceToGoal(){
+      return getPose().getTranslation().getDistance(getGoalLocation());
+    }
+  }
+
