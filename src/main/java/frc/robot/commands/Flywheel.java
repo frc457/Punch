@@ -47,7 +47,7 @@ public class Flywheel extends Command{
         this.armOscillateCommand = armOscillate;
         this.leds = leds;
 
-    for (var entry : List.of(//Pair.of(Meters.of(0),RPM.of(0)), 
+    for (var entry : List.of(Pair.of(Feet.of(7),RPM.of(2550)), 
                                  Pair.of(Feet.of(8),RPM.of(2650)),
                                   Pair.of(Feet.of(9),RPM.of(2750)),
                                   Pair.of(Feet.of(10),RPM.of(2850)),
@@ -84,6 +84,16 @@ public void execute() {
     double releaseDelay = 0.15;
     Translation2d predictedPosistion = swerveSubsystem.getPose().getTranslation().plus(robotvelocity.times(releaseDelay));
     double distance = predictedPosistion.getDistance(swerveSubsystem.getGoalLocation());
+
+    if (distance < Feet.of(7).in(Meters)) {
+        shooterSubsystem.setduty(0);
+        indexer.setduty(0);
+        Intake.setduty(0);
+        Hopper.setduty(0);
+        CommandScheduler.getInstance().cancel(armOscillateCommand);
+        leds.setPattern(LEDS.Pattern.SHOT_BLUE);
+        return;
+    }
     // Get the RPM based on distance
     double shooterRPM = shootertable.get(distance);
 

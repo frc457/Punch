@@ -119,8 +119,8 @@ public class ArmSubsystem extends SubsystemBase
       .withLength(length)
       .withHardLimit(Rotations.of(-12), Rotations.of(140))
       .withTelemetry("ArmSubsystem", TelemetryVerbosity.HIGH)
-      .withMass(Pounds.of(7))
-      .withSimStartingPosition(Rotations.of(0));
+      .withMass(Pounds.of(7));
+      //.withSimStartingPosition(Rotations.of(0));
       //.withStartingPosition(Degrees.of(0));
 
 

@@ -59,7 +59,7 @@ public class RobotContainer
 {
   
   private final CommandPS5Controller driverController = new CommandPS5Controller(0);
-  //private final  CommandPS5Controller driverController2 = new CommandPS5Controller(0);
+  private final  CommandPS5Controller driverController2 = new CommandPS5Controller(0);
   private final CommandPS5Controller m_operatorController = new CommandPS5Controller(1);
 
    private final ArmSubsystem m_arm = new ArmSubsystem();
@@ -258,13 +258,22 @@ public class RobotContainer
     ///////////////////////////////////////////////////////////////////////////////
     
     //DRIVER CONFIG
-    driverController.povUp().whileTrue(new Flywheel(m_shooter, 
-                                                              drivebase,
-                                                              m_indexer, 
-                                                              m_Hopper,
-                                                              m_intake, 
-                                                              armOscillateCommand,
-                                                              leds));
+    driverController2.button(1).whileTrue(Commands.sequence(
+                                      new AimCommand(drivebase),
+                                      new Flywheel(m_shooter, 
+                                                   drivebase, 
+                                                   m_indexer, 
+                                                   m_Hopper,
+                                                   m_intake,
+                                                   armOscillateCommand, 
+                                                   leds)));
+    // driverController.povUp().whileTrue(new Flywheel(m_shooter, 
+    //                                                           drivebase,
+    //                                                           m_indexer, 
+    //                                                           m_Hopper,
+    //                                                           m_intake, 
+    //                                                           armOscillateCommand,
+    //                                                           leds));
 
     driverController.R2().whileTrue(new ShootCommand(() -> SHOOTER_SPEED.SHORTER_VELOCITY,  
                                                               m_shooter, 
