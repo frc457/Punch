@@ -258,15 +258,7 @@ public class RobotContainer
     ///////////////////////////////////////////////////////////////////////////////
     
     //DRIVER CONFIG
-    driverController2.button(1).whileTrue(Commands.sequence(
-                                      new AimCommand(drivebase),
-                                      new Flywheel(m_shooter, 
-                                                   drivebase, 
-                                                   m_indexer, 
-                                                   m_Hopper,
-                                                   m_intake,
-                                                   armOscillateCommand, 
-                                                   leds)));
+
     // driverController.povUp().whileTrue(new Flywheel(m_shooter, 
     //                                                           drivebase,
     //                                                           m_indexer, 
@@ -275,23 +267,23 @@ public class RobotContainer
     //                                                           armOscillateCommand,
     //                                                           leds));
 
-    driverController.R2().whileTrue(new ShootCommand(() -> SHOOTER_SPEED.SHORTER_VELOCITY,  
-                                                              m_shooter, 
-                                                              m_indexer, 
-                                                              m_Hopper,
-                                                              m_intake, 
-                                                              armOscillateCommand,
-                                                              leds
-                                                              ));
+    // driverController.R2().whileTrue(new ShootCommand(() -> SHOOTER_SPEED.SHORTER_VELOCITY,  
+    //                                                           m_shooter, 
+    //                                                           m_indexer, 
+    //                                                           m_Hopper,
+    //                                                           m_intake, 
+    //                                                           armOscillateCommand,
+    //                                                           leds
+    //                                                           ));
 
-    driverController.L2().whileTrue(new ShootCommand(() -> SHOOTER_SPEED.CORRNER_VELOCITY,  
-                                                              m_shooter, 
-                                                              m_indexer, 
-                                                              m_Hopper,
-                                                              m_intake, 
-                                                              armOscillateCommand,
-                                                              leds
-                                                              ));
+    // driverController.L2().whileTrue(new ShootCommand(() -> SHOOTER_SPEED.CORRNER_VELOCITY,  
+    //                                                           m_shooter, 
+    //                                                           m_indexer, 
+    //                                                           m_Hopper,
+    //                                                           m_intake, 
+    //                                                           armOscillateCommand,
+    //                                                           leds
+    //                                                           ));
     driverController.L1().whileTrue(new ShootCommand(() -> SHOOTER_SPEED.FAR_VELOCITY,  
                                                               m_shooter, 
                                                               m_indexer, 
@@ -334,7 +326,28 @@ public class RobotContainer
     driverController.cross().onTrue((Commands.runOnce(drivebase::zeroGyro)));
 
     driverController.R3().whileTrue(new AimCommand(drivebase));
+        driverController.R2().whileTrue(Commands.sequence(
+                                      new AimCommand(drivebase),
+                                      new Flywheel(m_shooter, 
+                                                   drivebase, 
+                                                   m_indexer, 
+                                                   m_Hopper,
+                                                   m_intake,
+                                                   armOscillateCommand, 
+                                                   leds)));
+                                                   
+
     driverController.L3().onTrue(new ToggleAimCommand(drivebase));
+    driverController.L2().whileTrue(
+      Commands.sequence( Commands.waitUntil(drivebase::isFacingTarget), new Flywheel(m_shooter, 
+                       drivebase, 
+                       m_indexer, 
+                       m_Hopper,
+                       m_intake, 
+                       armOscillateCommand, 
+                       leds)
+    )
+);
     //driverController.circle().onTrue(leds.setPatternCommand(Pattern.FIRE_LARGE));
     ///////////////////////////////////////////////////////////////////////////////////////////////////
            driverController.circle().whileTrue(

@@ -5,6 +5,7 @@
 package frc.robot.subsystems.swervedrive;
 
 import static edu.wpi.first.units.Units.Meter;
+import static edu.wpi.first.units.Units.Rotation;
 
 import com.pathplanner.lib.auto.AutoBuilder;
 import com.pathplanner.lib.commands.PathPlannerAuto;
@@ -887,8 +888,7 @@ SmartDashboard.putNumber(
       getTargetSpeeds(
         0.0,
         0.0,
-        Rotation2d.fromDegrees(targetAngle)
-      )
+        Rotation2d.fromDegrees(targetAngle))
     );
 
     // Get the difference of angle to see if we are at the intended target                            
@@ -896,16 +896,18 @@ SmartDashboard.putNumber(
 
     if (Math.abs(diff) > 10.0) {
 
-        System.out.println("diff: " + diff);
+    
 
         ChassisSpeeds cs = new ChassisSpeeds(
-            0.0,
-            0.0,
+          0.0,
+          0.0,
+
+
+
+
             (diff > 0.0) ? 2.0 : -2.0);
 
-        swerveDrive.driveFieldOriented(cs);
-
-        //return true;
+      swerveDrive.driveFieldOriented(cs);
         return false;
     }
 
@@ -974,8 +976,18 @@ SmartDashboard.putNumber(
       return targets[1];
     }
     }
+
     public double getDistanceToGoal(){
       return getPose().getTranslation().getDistance(getGoalLocation());
+    }
+
+    public boolean isFacingTarget() {
+    double diff = MathUtil.inputModulus(
+        findAngleToTarget() - swerveDrive.getPose().getRotation().getDegrees(),
+        -180,
+        180
+    );
+      return Math.abs(diff) <= 10.0;
     }
   }
 
